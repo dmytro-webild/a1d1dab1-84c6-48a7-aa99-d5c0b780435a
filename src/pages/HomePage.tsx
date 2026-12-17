@@ -9,27 +9,27 @@ import ModelErrorBoundary from "@/components/kit/ModelErrorBoundary";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 import type { Wordmark } from "@/components/kit/WordmarkMarquee";
 
-const BASE_URL = "https://bestplumb.in/wp-content/uploads/";
+const BASE_URL = "/assets/brands/";
 
 const brandWordmarks: Wordmark[] = [
-  { name: "Sudhakar", logoSrc: `${BASE_URL}2026/07/sudhakar.png`, note: "Authorised Stockist", style: "pill" },
-  { name: "Astral", logoSrc: `${BASE_URL}2026/07/Astral-Pipes-Logo-PNG-SVG-Vector-1.png`, style: "pill" },
+  { name: "Sudhakar", logoSrc: `${BASE_URL}sudhakar.png`, note: "Authorised Stockist", style: "pill" },
+  { name: "Astral", logoSrc: `${BASE_URL}Astral-Pipes-Logo-PNG-SVG-Vector-1.png`, style: "pill" },
   { name: "Supreme", style: "pill" },
-  { name: "Goldmedal", logoSrc: `${BASE_URL}2026/07/golmedal-1.png`, style: "pill" },
-  { name: "Legrand", logoSrc: `${BASE_URL}2026/07/Legrand-logo.jpg`, style: "pill" },
-  { name: "Norisys", logoSrc: `${BASE_URL}2026/12/norisys-logo.png`, style: "pill" },
-  { name: "Marley", logoSrc: `${BASE_URL}2026/12/marley-logo.png`, style: "pill" },
+  { name: "Goldmedal", logoSrc: `${BASE_URL}golmedal-1.png`, style: "pill" },
+  { name: "Legrand", logoSrc: `${BASE_URL}Legrand-logo.jpg`, style: "pill" },
+  { name: "Norisys", logoSrc: `${BASE_URL}norisys-logo.png`, style: "pill" },
+  { name: "Marley", logoSrc: `${BASE_URL}marley-logo.png`, style: "pill" },
   { name: "Polycab", style: "pill" },
   { name: "Hindware", style: "pill" },
   { name: "Jaguar", style: "pill" },
-  { name: "Parryware", logoSrc: `${BASE_URL}2026/12/parryware-logo.png`, style: "pill" },
+  { name: "Parryware", logoSrc: `${BASE_URL}parryware-logo.png`, style: "pill" },
   { name: "Johnson", style: "pill" },
   { name: "Sintex", style: "pill" },
-  { name: "Aquatech", logoSrc: `${BASE_URL}2026/07/aqua.png`, style: "pill" },
-  { name: "Waterflo", logoSrc: `${BASE_URL}2026/07/waterflo.jpeg`, style: "pill" },
-  { name: "Raksha", logoSrc: `${BASE_URL}2026/07/raksha-1.png`, style: "pill" },
-  { name: "Thermodrain", logoSrc: `${BASE_URL}2026/07/thermo.png`, style: "pill" },
-  { name: "Avonplast", logoSrc: `${BASE_URL}2026/07/avon.png`, style: "pill" },
+  { name: "Aquatech", logoSrc: `${BASE_URL}aqua.png`, style: "pill" },
+  { name: "Waterflo", logoSrc: `${BASE_URL}waterflo.jpeg`, style: "pill" },
+  { name: "Raksha", logoSrc: `${BASE_URL}raksha-1.png`, style: "pill" },
+  { name: "Thermodrain", logoSrc: `${BASE_URL}thermo.png`, style: "pill" },
+  { name: "Avonplast", logoSrc: `${BASE_URL}avon.png`, style: "pill" },
   { name: "Fibrocast", style: "pill" },
 ];
 
