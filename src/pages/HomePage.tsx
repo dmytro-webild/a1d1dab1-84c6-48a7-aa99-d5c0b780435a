@@ -75,8 +75,8 @@ export default function HomePage() {
               label: "Piping Systems",
               title: "Pipes & Fittings Range",
               description: "Complete inventory of PVC, UPVC, CPVC, SWR, HDPE, and PPR pipes and fittings for domestic, commercial, and industrial plumbing installations.",
-              imageSrc: "photo://plumbing pvc pipes and fittings warehouse stack",
-              imageAlt: "PVC UPVC CPVC SWR HDPE PPR Pipes and Fittings",
+              imageSrc: "https://img.b2bpic.net/free-photo/storehouse_1127-3280.jpg",
+              imageAlt: "storehouse",
               cta: {
                 text: "Inquire Plumbing",
                 href: "#contact"
@@ -86,8 +86,8 @@ export default function HomePage() {
               label: "Storage & Control",
               title: "Water Storage & Valves",
               description: "Heavy-duty water storage tanks, industrial and domestic valves, PTMT faucets, and durable flow control hardware.",
-              imageSrc: "photo://water storage tank and industrial valves",
-              imageAlt: "Water Storage Tanks Valves and PTMT Faucets",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-brewery-factory-interior-pipe-lines-other-equipment-tool-plant-workshop-industrial-background-metal-pipes-closeup-industrial-plant-inside-view-maze-pipes-background_645730-188.jpg",
+              imageAlt: "Modern brewery factory interior pipe lines and other equipment tool in plant workshop Industrial background Metal pipes ",
               cta: {
                 text: "Inquire Hardware",
                 href: "#contact"
@@ -97,8 +97,8 @@ export default function HomePage() {
               label: "Sanitary & CP",
               title: "Sanitary Ware & CP Fittings",
               description: "Comprehensive range of sanitary ware, chromium-plated (CP) fittings, and modern bathroom accessories from authorised brands.",
-              imageSrc: "photo://modern bathroom sanitary ware and cp fittings",
-              imageAlt: "Sanitary Ware and CP Fittings",
+              imageSrc: "https://img.b2bpic.net/free-photo/small-bathroom-with-modern-style-ai-generated_23-2150694876.jpg",
+              imageAlt: "Small bathroom with modern style ai generated",
               cta: {
                 text: "Inquire Sanitary",
                 href: "#contact"
@@ -108,8 +108,8 @@ export default function HomePage() {
               label: "Electrical Solutions",
               title: "Wires, Cables & Switches",
               description: "Sister firm Murthy Sales Corporation supplies industrial and residential wires, cables, conduits, and modular switches.",
-              imageSrc: "photo://electrical wires cables conduits and modular switches",
-              imageAlt: "Electrical Wires Cables Conduits and Switches",
+              imageSrc: "https://img.b2bpic.net/free-photo/colorful-plastic-polymer-granules-cable_93675-129837.jpg",
+              imageAlt: "Colorful Plastic Polymer Granules for cable",
               cta: {
                 text: "Inquire Electrical",
                 href: "#contact"
@@ -119,8 +119,8 @@ export default function HomePage() {
               label: "Specialised Supply",
               title: "FRP Gratings, Custom PVC & Hoses",
               description: "FRP manhole covers and gratings up to E600, customized diameter PVC pipes, perforation and slotting job works, PVC chamfer strips, and hoses.",
-              imageSrc: "photo://frp manhole covers gratings and industrial pvc hoses",
-              imageAlt: "FRP Gratings Custom PVC Pipes Job Works and Hoses",
+              imageSrc: "https://img.b2bpic.net/free-photo/lights-city-square-floor_1359-794.jpg",
+              imageAlt: "lights on the city square floor",
               cta: {
                 text: "Inquire Custom Works",
                 href: "#contact"
