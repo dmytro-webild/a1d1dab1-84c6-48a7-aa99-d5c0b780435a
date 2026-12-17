@@ -4,39 +4,38 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import Media from "@/components/kit/Media";
+import WordmarkMarquee, { type Wordmark } from "@/components/kit/WordmarkMarquee";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Logo = { name: string; logoSrc?: string };
+type Logo = { name: string; logoSrc?: string; note?: string };
 
 type AboutCentredStatementLogosProps = {
   label?: string;
   title: string;
   description?: string;
   items?: Logo[];
+  wordmarks?: Wordmark[];
   ariaLabel?: string;
   className?: string;
 };
-
-const EXPO_IN_OUT: [number, number, number, number] = [0.87, 0, 0.13, 1];
-const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const Cross = ({ index, still }: { index: number; still: boolean }) => (
   <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-[1] size-3 -translate-x-1/2 -translate-y-1/2">
     <motion.div
       className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[color-mix(in_srgb,var(--foreground)_45%,var(--background))]"
       animate={still ? undefined : { scaleY: [1, 0, 1] }}
-      transition={{ duration: 5, ease: EXPO_IN_OUT, repeat: Infinity, delay: ((index * 7) % 20) / 10 }}
+      transition={{ duration: 5, ease: [0.87, 0, 0.13, 1], repeat: Infinity, delay: ((index * 7) % 20) / 10 }}
     />
     <motion.div
       className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[color-mix(in_srgb,var(--foreground)_45%,var(--background))]"
       animate={still ? undefined : { scaleX: [1, 0, 1] }}
-      transition={{ duration: 5, ease: EXPO_IN_OUT, repeat: Infinity, delay: ((index * 11) % 20) / 10 }}
+      transition={{ duration: 5, ease: [0.87, 0, 0.13, 1], repeat: Infinity, delay: ((index * 11) % 20) / 10 }}
     />
   </div>
 );
 
-const AboutCentredStatementLogos = ({ label, title, description, items = [], ariaLabel, className }: AboutCentredStatementLogosProps) => {
+const AboutCentredStatementLogos = ({ label, title, description, items = [], wordmarks, ariaLabel, className }: AboutCentredStatementLogosProps) => {
   const reduce = useReducedMotion();
   const gridRef = useRef<HTMLUListElement>(null);
   const shown = useInView(gridRef, { margin: "0px 0px -30% 0px" });
@@ -45,20 +44,22 @@ const AboutCentredStatementLogos = ({ label, title, description, items = [], ari
   const logos = items.slice(0, 5);
   const odd = logos.length > 1 && logos.length % 2 === 1;
 
+  const marqueeItems: Wordmark[] = wordmarks ?? items.map((item) => ({ name: item.name, note: item.note, style: "pill" as const }));
+
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground overflow-hidden", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
         <TerminalTitleSweep
           text={title}
-          className={cn("max-w-[16em] text-[length:var(--text-h1)] leading-none tracking-[-0.05em] text-balance", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
+          className={cn("max-w-[18em] text-[length:var(--text-h1)] leading-none tracking-[-0.05em] text-balance", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
         />
         {description && (
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-            transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.2 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-[length:var(--text-body)] leading-[1.45] tracking-[0.02em] text-muted-foreground text-pretty"
           >
             {description}
@@ -66,9 +67,15 @@ const AboutCentredStatementLogos = ({ label, title, description, items = [], ari
         )}
       </div>
 
-      {logos.length > 0 && (
+      {marqueeItems.length > 0 && (
+        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] w-full">
+          <WordmarkMarquee items={marqueeItems} run="40s" />
+        </div>
+      )}
+
+      {logos.length > 0 && !wordmarks && (
         <div
-          className="relative mx-auto mt-[clamp(3rem,7vw,6rem)] w-[var(--container)] lg:w-[min(100%-2*var(--gutter),calc(var(--cols)*14rem))]"
+          className="relative mx-auto mt-[clamp(2rem,4vw,3.5rem)] w-[var(--container)] lg:w-[min(100%-2*var(--gutter),calc(var(--cols)*14rem))]"
           style={{ "--cols": logos.length } as CSSProperties}
         >
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-px w-screen max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 bg-[linear-gradient(90deg,transparent,var(--border)_15%,var(--border)_85%,transparent)]" />
@@ -80,7 +87,7 @@ const AboutCentredStatementLogos = ({ label, title, description, items = [], ari
                   className="flex h-full w-full items-center justify-center"
                   initial={reduce ? false : { opacity: 0.3, filter: "grayscale(1)" }}
                   animate={reduce || shown ? { opacity: 1, filter: "grayscale(0)" } : { opacity: 0.3, filter: "grayscale(1)" }}
-                  transition={{ duration: 2.4, ease: EXPO_OUT, delay: shown ? i * 0.1 : 0 }}
+                  transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1], delay: shown ? i * 0.1 : 0 }}
                 >
                   {item.logoSrc ? (
                     <Media src={item.logoSrc} alt={item.name} loading="lazy" decoding="async" className="max-h-[45%] max-w-full object-contain" />

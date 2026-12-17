@@ -2,31 +2,54 @@ import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
 import AboutCentredStatementLogos from "@/components/sections/about/AboutCentredStatementLogos";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
-import TestimonialParticleRoad from "@/components/sections/testimonial/TestimonialParticleRoad";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
+import DivisionsTwoPaths from "@/components/sections/divisions/DivisionsTwoPaths";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
+import type { Wordmark } from "@/components/kit/WordmarkMarquee";
+
+const brandWordmarks: Wordmark[] = [
+  { name: "Sudhakar", note: "Authorised Stockist", style: "pill" },
+  { name: "Astral", style: "pill" },
+  { name: "Supreme", style: "pill" },
+  { name: "Goldmedal", style: "pill" },
+  { name: "Legrand", style: "pill" },
+  { name: "Polycab", style: "pill" },
+  { name: "Hindware", style: "pill" },
+  { name: "Jaguar", style: "pill" },
+  { name: "Parryware", style: "pill" },
+  { name: "Johnson", style: "pill" },
+  { name: "Sintex", style: "pill" },
+  { name: "Aquatech", style: "pill" },
+  { name: "Waterflo", style: "pill" },
+  { name: "Raksha", style: "pill" },
+  { name: "Thermodrain", style: "pill" },
+  { name: "Avonplast", style: "pill" },
+  { name: "Fibrocast", style: "pill" },
+];
 
 export default function HomePage() {
   return (
     <>
+      {/* Dark 3D Animated Pipe Particle Stage */}
       <ParticleYardStage
         introDelay={2.1}
-        variant="architecture"
+        variant="pipes"
       />
 
       <LoaderNotchSplit
         brand="Murthy Industries"
       />
 
+      {/* Hero Section */}
       <div id="home" data-webild-section="HeroParticleTruck" data-webild-section-id="HeroParticleTruck-1" data-section="home" data-scene>
         <HeroParticleTruck
-          label="Building & Plumbing"
-          title="Complete Building & Plumbing Solutions"
-          description="Your trusted partner for high-quality pipes, sanitary products, and industrial hardware across Visakhapatnam."
+          label="Est. 1994 | Plumbing & Electrical"
+          title="Industrial Pipe Systems & Electrical Solutions"
+          description="Murthy Industries: manufacturers and stockists of plumbing and sanitary products since 1994. Authorised stockist of Sudhakar Pipes and Fittings. Sister firm Murthy Sales Corporation for electrical solutions."
           primaryButton={{
             text: "Explore Products",
-            href: "#platform"
+            href: "#products"
           }}
           secondaryButton={{
             text: "Contact Us",
@@ -36,77 +59,70 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="about" data-webild-section="AboutCentredStatementLogos" data-webild-section-id="AboutCentredStatementLogos-1" data-section="about">
-        <AboutCentredStatementLogos
-          label="Trusted Brands"
-          title="Complete Plumbing & Sanitary Products"
-          items={[
-            {
-              name: "Ashirvad Pipes"
-            },
-            {
-              name: "Astral Pipes"
-            },
-            {
-              name: "Supreme Pipes"
-            },
-            {
-              name: "Finolex Pipes"
-            },
-            {
-              name: "Hindware"
-            }
-          ]}
-        />
+      {/* Two Business Paths / Divisions */}
+      <div id="divisions" data-webild-section="DivisionsTwoPaths" data-webild-section-id="DivisionsTwoPaths-1" data-section="divisions">
+        <DivisionsTwoPaths />
       </div>
 
-      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
+      {/* Products Section */}
+      <div id="products" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="products" data-gallery>
         <FeaturesExpandCards
-          label="Supply Solutions"
-          title="Reliable Infrastructure Supply"
-          description="Built for durability, performance, and efficiency in every environment."
+          label="Comprehensive Portfolio"
+          title="Complete Plumbing & Electrical Products"
+          description="Full inventory of high-performance piping materials, sanitary ware, CP fittings, and electrical solutions."
           items={[
             {
-              label: "Availability",
-              title: "Ready Stock Supply",
-              description: "Immediate availability of essential plumbing fittings and building materials for your urgent construction projects.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NZhoHjinhQDD8ta3euPcqMWJnO/uploaded-1797461219813-9rwfbwca.png",
-              imageAlt: "Ready Stock Supply",
+              label: "Piping Systems",
+              title: "Pipes & Fittings Range",
+              description: "Complete inventory of PVC, UPVC, CPVC, SWR, HDPE, and PPR pipes and fittings for domestic, commercial, and industrial plumbing installations.",
+              imageSrc: "photo://plumbing pvc pipes and fittings warehouse stack",
+              imageAlt: "PVC UPVC CPVC SWR HDPE PPR Pipes and Fittings",
               cta: {
-                text: "Request Quote",
+                text: "Inquire Plumbing",
                 href: "#contact"
               }
             },
             {
-              label: "Catalog",
-              title: "Wide Product Range",
-              description: "Comprehensive inventory of heavy-duty pipes, brass fittings, valves, and commercial sanitary systems.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NZhoHjinhQDD8ta3euPcqMWJnO/uploaded-1797461221422-c63h6a1q.png",
-              imageAlt: "Wide Product Range",
+              label: "Storage & Control",
+              title: "Water Storage & Valves",
+              description: "Heavy-duty water storage tanks, industrial and domestic valves, PTMT faucets, and durable flow control hardware.",
+              imageSrc: "photo://water storage tank and industrial valves",
+              imageAlt: "Water Storage Tanks Valves and PTMT Faucets",
               cta: {
-                text: "View Range",
+                text: "Inquire Hardware",
                 href: "#contact"
               }
             },
             {
-              label: "Value",
-              title: "Competitive Pricing",
-              description: "Direct manufacturer supply and stockist rates delivering maximum cost efficiency without sacrificing quality.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NZhoHjinhQDD8ta3euPcqMWJnO/uploaded-1797461220232-5rshz04w.png",
-              imageAlt: "Competitive Pricing",
+              label: "Sanitary & CP",
+              title: "Sanitary Ware & CP Fittings",
+              description: "Comprehensive range of sanitary ware, chromium-plated (CP) fittings, and modern bathroom accessories from authorised brands.",
+              imageSrc: "photo://modern bathroom sanitary ware and cp fittings",
+              imageAlt: "Sanitary Ware and CP Fittings",
               cta: {
-                text: "Get Wholesale Rates",
+                text: "Inquire Sanitary",
                 href: "#contact"
               }
             },
             {
-              label: "Assistance",
-              title: "Expert Support",
-              description: "Technical guidance and tailored material recommendations from experienced building solution specialists.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NZhoHjinhQDD8ta3euPcqMWJnO/uploaded-1797461218483-33by06sa.webp",
-              imageAlt: "Expert Support",
+              label: "Electrical Solutions",
+              title: "Wires, Cables & Switches",
+              description: "Sister firm Murthy Sales Corporation supplies industrial and residential wires, cables, conduits, and modular switches.",
+              imageSrc: "photo://electrical wires cables conduits and modular switches",
+              imageAlt: "Electrical Wires Cables Conduits and Switches",
               cta: {
-                text: "Talk to Specialist",
+                text: "Inquire Electrical",
+                href: "#contact"
+              }
+            },
+            {
+              label: "Specialised Supply",
+              title: "FRP Gratings, Custom PVC & Hoses",
+              description: "FRP manhole covers and gratings up to E600, customized diameter PVC pipes, perforation and slotting job works, PVC chamfer strips, and hoses.",
+              imageSrc: "photo://frp manhole covers gratings and industrial pvc hoses",
+              imageAlt: "FRP Gratings Custom PVC Pipes Job Works and Hoses",
+              cta: {
+                text: "Inquire Custom Works",
                 href: "#contact"
               }
             }
@@ -114,85 +130,86 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work">
+      {/* Feature Section: In-House Pipe Centralizers */}
+      <div id="centralizers" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="centralizers">
         <GalleryParticleYard
-          label="Performance & Scale"
-          title="Why Choose Murthy Industries"
-          description="Our commitment to industrial quality, extensive plumbing inventory, and reliable building supplies translates into real-world value for Visakhapatnam projects."
+          label="In-House Manufacturing"
+          title="Pipe Centralizers & Custom Job Works"
+          description="In-house manufactured pipe centralizers, engineered in custom sizes for borewell, casing, and utility installations."
           items={[
             {
-              value: 15,
-              suffix: "+",
-              label: "Years of Excellence"
+              label: "Manufacturing",
+              title: "In-House Pipe Centralizers",
+              description: "Pipe centralizers manufactured in-house to exact tolerances for casing pipe alignment and stability."
             },
             {
-              value: 5000,
-              suffix: "+",
-              label: "Products Supplied"
+              label: "Custom Sizing",
+              title: "Custom Sizes & Diameters",
+              description: "Customized diameter PVC pipes crafted to fit specific casing and utility well requirements."
             },
             {
-              value: 100,
-              suffix: "%",
-              label: "Quality Assured"
+              label: "Utility Applications",
+              title: "Borewell & Casing Use",
+              description: "Specialised centralizing solutions built for heavy-duty borewells, casing pipes, and utility applications."
             },
             {
-              value: 100,
-              suffix: "%",
-              label: "Ready Stock Availability"
+              label: "Specialised Works",
+              title: "Perforation, Slotting & Chamfering",
+              description: "Precision perforation and slotting job works along with PVC chamfer strips tailored to engineering specifications."
             }
           ]}
         />
       </div>
 
-      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-        <TestimonialParticleRoad
-          label="Client Feedback"
-          quote="Excellent range of stock. My projects never stall because Murthy Industries has everything."
-          name="Ravi K."
-          role="Site Contractor"
-          company="Apex Infrastructure"
-          avatarSrc="https://storage.googleapis.com/webild/users/user_3NZhoHjinhQDD8ta3euPcqMWJnO/uploaded-1797461220015-sg8dwspp.png"
+      {/* Moving Brand Row */}
+      <div id="brands" data-webild-section="AboutCentredStatementLogos" data-webild-section-id="AboutCentredStatementLogos-1" data-section="brands">
+        <AboutCentredStatementLogos
+          label="Authorised Stockist & Brand Partners"
+          title="Trusted Brand Inventory"
+          description="Authorised stockist of Sudhakar Pipes and Fittings, dealing in genuine plumbing, sanitary, and electrical brands."
+          wordmarks={brandWordmarks}
         />
       </div>
 
+      {/* Contact Section */}
       <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
         <ContactDarkFormCardTerminal
-          label="Connect"
-          title="Request a Quote for Building Materials"
-          description="Get expert guidance and wholesale estimates for your plumbing and building projects."
-          itemsTitle="What Happens Next"
+          label="Direct Sales & Quotes"
+          title="Contact K. Surya"
+          description="Get prompt wholesale quotes for Plumbing materials (Murthy Industries) and Electrical requirements (Murthy Sales Corporation)."
+          itemsTitle="Contact & Address Details"
           items={[
-            "We review your requirements promptly",
-            "Our team prepares a detailed quote",
-            "Prompt site delivery across Visakhapatnam"
+            "Contact Person: K. Surya",
+            "Phones: +91 95331 13030, +91 93931 02792",
+            "Plumbing Email: murthyindustries.murthy@gmail.com",
+            "Electrical Email: murthysalescorp@gmail.com",
+            "Address: Plot No. F-6, D-Block, Autonagar APIE, near Old Gajuwaka, Visakhapatnam 530012"
           ]}
-          note="Call +91 95331 13030 directly"
+          note="Call +91 95331 13030 or +91 93931 02792"
           topics={[
-            "Plumbing Systems",
-            "Sanitary Ware Orders",
-            "Building Materials",
-            "Wholesale Inquiry"
+            "Plumbing materials",
+            "Electrical"
           ]}
-          submitText="Submit Inquiry"
+          submitText="Submit Requirement"
           labels={{
             name: "Full Name",
-            role: "Role or Designation",
+            role: "Role / Business Name",
             phone: "Phone Number",
             email: "Email Address",
-            company: "Company or Project Name",
-            topic: "Inquiry Type"
+            company: "Company / Site Address",
+            topic: "Enquiry Type"
           }}
           placeholders={{
-            name: "e.g. Natalie Graham",
-            role: "e.g. Project Manager",
+            name: "Your Name",
+            role: "e.g. Contractor / Builder",
             phone: "+91 95331 13030",
-            email: "murthysalescorp@gmail.com",
-            company: "e.g. Murthy Infrastructure",
-            topic: "Select requirement"
+            email: "murthyindustries.murthy@gmail.com",
+            company: "Company or Project Name",
+            topic: "Select Plumbing materials or Electrical"
           }}
-          successText="Thank you for reaching out. Our team will contact you shortly."
+          successText="Thank you for your inquiry. K. Surya and our team will get back to you shortly."
           sendingText="Sending..."
-          errorText="Unable to send. Please email murthysalescorp@gmail.com directly."
+          errorText="Unable to send directly. Please email murthyindustries.murthy@gmail.com or murthysalescorp@gmail.com."
         />
       </div>
     </>

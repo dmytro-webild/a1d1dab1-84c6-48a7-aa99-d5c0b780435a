@@ -9,12 +9,14 @@ import { aviation } from "./aviation";
 import { abstract } from "./abstract";
 import { earth, landscaping } from "./earth";
 import { construction, electrical, roofing } from "./trades";
+import { pipes } from "./pipes";
 import type { ParticleSet } from "./types";
 
 export type { HeroLayout, ParticleRole, ParticleSet, ShapeBuilder, ShapeMotion, ShapeResult } from "./types";
 export { cloud, modelShape, sampleSoup } from "./sample";
 
 export const PARTICLE_SETS: Record<string, ParticleSet> = {
+  pipes,
   logistics,
   tech,
   energy,
