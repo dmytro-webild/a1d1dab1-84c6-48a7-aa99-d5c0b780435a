@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { stageHush } from "@/components/kit/stageHush";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { PARTICLE_SETS, type ParticleRole, type ParticleSet, type ShapeBuilder, type ShapeResult } from "@/components/kit/particleShapes";
+import { isWebGLAvailable } from "@/utils/webgl";
 
 type ParticleYardStageProps = { introDelay?: number; variant?: string; set?: ParticleSet; className?: string; maxDpr?: number; density?: number; pauseOffscreen?: boolean };
 type Box = [number, number, number];
@@ -156,8 +157,27 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
     const small = matchMedia("(max-width: 900px)").matches;
     const N = Math.round((small ? 34000 : 80000) * density);
     let disposed = false;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let geo: THREE.BufferGeometry | null = null;
+    let mat: THREE.ShaderMaterial | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    if (!isWebGLAvailable(canvas)) {
+      if (wrap) wrap.style.clipPath = "none";
+      if (sky) sky.style.opacity = "1";
+      ready();
+      return;
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("ParticleYardStage WebGL creation failed:", e);
+      if (wrap) wrap.style.clipPath = "none";
+      if (sky) sky.style.opacity = "1";
+      ready();
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr ?? (small ? 1.5 : 2)));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
@@ -169,7 +189,7 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
       seed.set([rnd(), rnd()], i * 2);
     }
 
-    const geo = new THREE.BufferGeometry();
+    geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(dust, 3));
     geo.setAttribute("aDust", new THREE.BufferAttribute(dust, 3));
     for (const role of ROLES) geo.setAttribute(ATTR[role], new THREE.BufferAttribute(dust.slice(), 3));
@@ -178,7 +198,7 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 80);
 
     const gateM = new THREE.Matrix4();
-    const mat = new THREE.ShaderMaterial({
+    mat = new THREE.ShaderMaterial({
       uniforms: {
         uGate: { value: gateM }, uYardY: { value: 0 },
         uHeroS: { value: 4.7 }, uHeroLift: { value: 0.92 }, uHeroHalfX: { value: 4.7 }, uHeroM: { value: 0 }, uHeroKeep: { value: set.heroDensity ?? 1 }, uHeroOff: { value: new THREE.Vector3() }, uScanS: { value: 4.7 }, uScanH: { value: 0.92 },
@@ -583,9 +603,9 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
       document.documentElement.removeEventListener("pointerleave", onLeave);
       removeEventListener("resize", resize);
       observer.disconnect();
-      geo.dispose();
-      mat.dispose();
-      renderer.dispose();
+      geo?.dispose();
+      mat?.dispose();
+      renderer?.dispose();
     };
   }, [introDelay, variant, custom, maxDpr, density, pauseOffscreen, ready]);
 

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { stageHush } from "@/components/kit/stageHush";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { DRIFT_SETS, type DriftSet } from "@/components/kit/driftShapes";
+import { isWebGLAvailable } from "@/utils/webgl";
 
 type DriftRole = "hero" | "galaxy" | "stars" | "model" | "close";
 
@@ -116,8 +117,25 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = !matchMedia("(min-width: 880px)").matches;
     const N = driftCount();
+    let renderer: THREE.WebGLRenderer | null = null;
+    let geo: THREE.BufferGeometry | null = null;
+    let mat: THREE.ShaderMaterial | null = null;
+    let moteGeo: THREE.BufferGeometry | null = null;
+    let moteMat: THREE.PointsMaterial | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    if (!isWebGLAvailable(canvas)) {
+      ready();
+      return;
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("ParticleDriftStage WebGL creation failed:", e);
+      ready();
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -132,7 +150,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
     const hero = build(set.hero);
     const stars = build(set.stars);
-    const geo = new THREE.BufferGeometry();
+    geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
     geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
     geo.setAttribute("aGalaxy", new THREE.BufferAttribute(build(set.galaxy), 3));
@@ -142,7 +160,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
 
-    const mat = new THREE.ShaderMaterial({
+    mat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
@@ -159,11 +177,11 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const points = new THREE.Points(geo, mat);
     scene.add(points);
 
-    const moteGeo = new THREE.BufferGeometry().setAttribute(
+    moteGeo = new THREE.BufferGeometry().setAttribute(
       "position",
       new THREE.BufferAttribute(Float32Array.from({ length: 90 * 3 }, (_, i) => (i % 3 === 2 ? -6 - Math.random() * 8 : (Math.random() - 0.5) * 26)), 3),
     );
-    const moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
+    moteMat = new THREE.PointsMaterial({ size: 0.09, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
     const motes = new THREE.Points(moteGeo, moteMat);
     scene.add(motes);
 
@@ -296,11 +314,11 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       document.documentElement.removeEventListener("pointerleave", onLeave);
       removeEventListener("resize", resize);
       observer.disconnect();
-      geo.dispose();
-      mat.dispose();
-      moteGeo.dispose();
-      moteMat.dispose();
-      renderer.dispose();
+      geo?.dispose();
+      mat?.dispose();
+      moteGeo?.dispose();
+      moteMat?.dispose();
+      renderer?.dispose();
     };
   }, [variant, custom, ready]);
 

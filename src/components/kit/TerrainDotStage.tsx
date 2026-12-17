@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useWebildHold } from "@/components/kit/webildReady";
+import { isWebGLAvailable } from "@/utils/webgl";
 
 type Mood = "rise" | "valley" | "pulse" | "calm";
 
@@ -150,8 +151,27 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
     const D = small ? 34 : 40;
     const NEAR = 6;
     const N = GRID * GRID;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let dotGeo: THREE.BufferGeometry | null = null;
+    let dotMat: THREE.ShaderMaterial | null = null;
+    let meshGeo: THREE.PlaneGeometry | null = null;
+    let meshMat: THREE.ShaderMaterial | null = null;
+    let dustGeo: THREE.BufferGeometry | null = null;
+    let dustMat: THREE.ShaderMaterial | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    if (!isWebGLAvailable(canvas)) {
+      ready();
+      return;
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("TerrainDotStage WebGL creation failed:", e);
+      ready();
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.5));
     renderer.setClearColor(0x000000, 0);
     const scene = new THREE.Scene();
@@ -174,10 +194,10 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
         seed[k] = Math.random();
       }
     }
-    const dotGeo = new THREE.BufferGeometry();
+    dotGeo = new THREE.BufferGeometry();
     dotGeo.setAttribute("position", new THREE.BufferAttribute(grid, 3));
     dotGeo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
-    const dotMat = new THREE.ShaderMaterial({
+    dotMat = new THREE.ShaderMaterial({
       uniforms: { ...shared, uDepth: { value: D }, uNear: { value: NEAR }, uSize: { value: small ? 2 : 2.2 }, uFringe: { value: small ? 0 : 0.12 }, uLight: { value: 0 } },
       vertexShader: DOT_VERTEX,
       fragmentShader: DOT_FRAGMENT,
@@ -188,10 +208,10 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
     scene.add(dots);
 
     const segs = small ? 80 : 130;
-    const meshGeo = new THREE.PlaneGeometry(W, D, segs, segs);
+    meshGeo = new THREE.PlaneGeometry(W, D, segs, segs);
     meshGeo.rotateX(-Math.PI / 2);
     meshGeo.translate(0, 0, NEAR - D / 2);
-    const meshMat = new THREE.ShaderMaterial({
+    meshMat = new THREE.ShaderMaterial({
       uniforms: { ...shared, uMesh: { value: 1 } },
       vertexShader: MESH_VERTEX,
       fragmentShader: MESH_FRAGMENT,
@@ -211,10 +231,10 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
       dustPos[i * 3 + 2] = Math.random() * 24;
       dustSeed.set([Math.random(), Math.random(), Math.random()], i * 3);
     }
-    const dustGeo = new THREE.BufferGeometry();
+    dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
     dustGeo.setAttribute("aSeed", new THREE.BufferAttribute(dustSeed, 3));
-    const dustMat = new THREE.ShaderMaterial({
+    dustMat = new THREE.ShaderMaterial({
       uniforms: { ...shared, uLift: { value: 1 } },
       vertexShader: DUST_VERTEX,
       fragmentShader: DUST_FRAGMENT,
@@ -442,13 +462,13 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       removeEventListener("resize", onResize);
       observer.disconnect();
-      dotGeo.dispose();
-      dotMat.dispose();
-      meshGeo.dispose();
-      meshMat.dispose();
-      dustGeo.dispose();
-      dustMat.dispose();
-      renderer.dispose();
+      dotGeo?.dispose();
+      dotMat?.dispose();
+      meshGeo?.dispose();
+      meshMat?.dispose();
+      dustGeo?.dispose();
+      dustMat?.dispose();
+      renderer?.dispose();
     };
   }, [ready]);
 

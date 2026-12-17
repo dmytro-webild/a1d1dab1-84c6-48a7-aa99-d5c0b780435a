@@ -7,6 +7,7 @@ import { Environment, Lightformer, useEnvironment, useGLTF, useTexture } from "@
 import * as THREE from "three";
 import { setModelParts, type ModelPose, type ModelPoseFields } from "./modelPose";
 import ModelErrorBoundary from "./ModelErrorBoundary";
+import { isWebGLAvailable } from "@/utils/webgl";
 import { localModelSrc } from "./localModelSrc";
 import { SHAPES, paintShape, readShapeTone, type ShapeTone } from "./velornShapes";
 import { useWebildHold } from "./webildReady";
@@ -763,6 +764,18 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
   };
   const idle: Motion = { lg: FIXED_LG, sm: FIXED_SM, spin: autoRotate, float, pointer };
   const [tone, setTone] = useState<ShapeTone | null>(null);
+  const [hasWebGL, setHasWebGL] = useState<boolean | null>(() => {
+    if (typeof window === "undefined") return null;
+    return isWebGLAvailable();
+  });
+
+  useEffect(() => {
+    const supported = isWebGLAvailable();
+    setHasWebGL(supported);
+    if (!supported) {
+      ready();
+    }
+  }, [ready]);
 
   useEffect(() => {
     if (!shape) return;
@@ -778,35 +791,61 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
     return () => observer.disconnect();
   }, [shape]);
 
-  return (
-    <div
-      ref={(el) => {
-        store.stage = el;
-      }}
-      data-model-stage
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 h-lvh"
-    >
-      <Canvas
-        frameloop="demand"
-        flat={watch}
-        linear={watch}
-        dpr={dprRange}
-        camera={{ position: [0, 0, 10], fov: 25, near: 0.1, far: 60 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl, setDpr }) => {
-          if (!dpr) return;
-          const ctx = gl.getContext();
-          const info = ctx.getExtension("WEBGL_debug_renderer_info");
-          const renderer = String(info ? ctx.getParameter(info.UNMASKED_RENDERER_WEBGL) : ctx.getParameter(ctx.RENDERER));
-          if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) setDpr(0.5);
+  if (hasWebGL === false) {
+    return (
+      <div
+        ref={(el) => {
+          store.stage = el;
         }}
-        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        data-model-stage
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 h-lvh bg-background"
+      />
+    );
+  }
+
+  return (
+    <ModelErrorBoundary
+      key={shape ?? src}
+      onError={(error) => {
+        ready();
+        console.warn(`ModelStage: could not load ${shape ?? (model ? "code model" : src)}`, error);
+      }}
+      fallback={
+        <div
+          ref={(el) => {
+            store.stage = el;
+          }}
+          data-model-stage
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 h-lvh bg-background"
+        />
+      }
+    >
+      <div
+        ref={(el) => {
+          store.stage = el;
+        }}
+        data-model-stage
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-lvh"
       >
-        <ModelErrorBoundary key={shape ?? src} onError={(error) => {
-          ready();
-          console.warn(`ModelStage: could not load ${shape ?? (model ? "code model" : src)}`, error);
-        }}>
+        <Canvas
+          frameloop="demand"
+          flat={watch}
+          linear={watch}
+          dpr={dprRange}
+          camera={{ position: [0, 0, 10], fov: 25, near: 0.1, far: 60 }}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl, setDpr }) => {
+            if (!dpr) return;
+            const ctx = gl.getContext();
+            const info = ctx.getExtension("WEBGL_debug_renderer_info");
+            const renderer = String(info ? ctx.getParameter(info.UNMASKED_RENDERER_WEBGL) : ctx.getParameter(ctx.RENDERER));
+            if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) setDpr(0.5);
+          }}
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
           {shape ? (
             tone && (
               <Suspense fallback={null}>
@@ -829,8 +868,8 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
               <Model store={store} src={src} node={node} size={size} finishes={finishes} hide={hide} motion={motion} idle={idle} zoom={scale} />
             </Suspense>
           )}
-        </ModelErrorBoundary>
-      </Canvas>
-    </div>
+        </Canvas>
+      </div>
+    </ModelErrorBoundary>
   );
 }

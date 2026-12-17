@@ -7,6 +7,9 @@ import type { MotionValue } from "motion/react";
 import * as THREE from "three";
 import { useWebildHold } from "./webildReady";
 
+import ModelErrorBoundary from "./ModelErrorBoundary";
+import { isWebGLAvailable } from "@/utils/webgl";
+
 type SceneProps = {
   progress: MotionValue<number>;
   spin: MotionValue<number>;
@@ -155,25 +158,44 @@ function Studio() {
 
 export default function FloatingModelScene({ src, model, progress, spin, started, active, reduce, scale }: FloatingModelSceneProps) {
   const ready = useWebildHold(undefined, active);
+  const [hasWebGL, setHasWebGL] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const supported = isWebGLAvailable();
+    setHasWebGL(supported);
+    if (!supported) {
+      ready();
+    }
+  }, [ready]);
+
+  if (hasWebGL === false) {
+    return null;
+  }
+
   return (
-    <Canvas
-      frameloop={active ? (reduce ? "demand" : "always") : "never"}
-      dpr={[1, 2]}
-      camera={{ position: [2, 0, 10], fov: 35, near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => {
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1;
-        gl.outputColorSpace = THREE.SRGBColorSpace;
-      }}
-      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-    >
-      <Suspense fallback={null}>
-        <Studio />
-        <Float enabled={!reduce} rotationIntensity={0.5} floatingRange={[-0.05, 0.05]} floatIntensity={2} speed={2}>
-          {model ? <CodeModel model={model} progress={progress} spin={spin} started={started} reduce={reduce} scale={scale} ready={ready} /> : <Model src={src ?? ""} progress={progress} spin={spin} started={started} reduce={reduce} scale={scale} ready={ready} />}
-        </Float>
-      </Suspense>
-    </Canvas>
+    <ModelErrorBoundary onError={(error) => {
+      ready();
+      console.warn("FloatingModelScene Canvas error:", error);
+    }}>
+      <Canvas
+        frameloop={active ? (reduce ? "demand" : "always") : "never"}
+        dpr={[1, 2]}
+        camera={{ position: [2, 0, 10], fov: 35, near: 0.1, far: 60 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1;
+          gl.outputColorSpace = THREE.SRGBColorSpace;
+        }}
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+      >
+        <Suspense fallback={null}>
+          <Studio />
+          <Float enabled={!reduce} rotationIntensity={0.5} floatingRange={[-0.05, 0.05]} floatIntensity={2} speed={2}>
+            {model ? <CodeModel model={model} progress={progress} spin={spin} started={started} reduce={reduce} scale={scale} ready={ready} /> : <Model src={src ?? ""} progress={progress} spin={spin} started={started} reduce={reduce} scale={scale} ready={ready} />}
+          </Float>
+        </Suspense>
+      </Canvas>
+    </ModelErrorBoundary>
   );
 }

@@ -11,6 +11,16 @@ export default class ModelErrorBoundary extends Component<Props, { failed: boole
     this.props.onError?.(error);
   }
   render() {
-    return this.state.failed ? (this.props.fallback ?? null) : this.props.children;
+    if (this.state.failed) {
+      return (
+        this.props.fallback ?? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 -z-10 bg-background"
+          />
+        )
+      );
+    }
+    return this.props.children;
   }
 }
