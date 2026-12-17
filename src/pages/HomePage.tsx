@@ -8,28 +8,27 @@ import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import ModelErrorBoundary from "@/components/kit/ModelErrorBoundary";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 import type { Wordmark } from "@/components/kit/WordmarkMarquee";
-
-const BASE_URL = "/assets/brands/";
+import { BRAND_LOGOS } from "@/brandLogos";
 
 const brandWordmarks: Wordmark[] = [
-  { name: "Sudhakar", logoSrc: `${BASE_URL}sudhakar.png`, note: "Authorised Stockist", style: "pill" },
-  { name: "Astral", logoSrc: `${BASE_URL}Astral-Pipes-Logo-PNG-SVG-Vector-1.png`, style: "pill" },
+  { name: "Sudhakar", logoSrc: BRAND_LOGOS["sudhakar.png"], note: "Authorised Stockist", style: "pill" },
+  { name: "Astral", logoSrc: BRAND_LOGOS["Astral-Pipes-Logo-PNG-SVG-Vector-1.png"], style: "pill" },
   { name: "Supreme", style: "pill" },
-  { name: "Goldmedal", logoSrc: `${BASE_URL}golmedal-1.png`, style: "pill" },
-  { name: "Legrand", logoSrc: `${BASE_URL}Legrand-logo.jpg`, style: "pill" },
-  { name: "Norisys", logoSrc: `${BASE_URL}norisys-logo.png`, style: "pill" },
-  { name: "Marley", logoSrc: `${BASE_URL}marley-logo.png`, style: "pill" },
+  { name: "Goldmedal", logoSrc: BRAND_LOGOS["golmedal-1.png"], style: "pill" },
+  { name: "Legrand", logoSrc: BRAND_LOGOS["Legrand-logo.jpg"], style: "pill" },
+  { name: "Norisys", logoSrc: BRAND_LOGOS["norisys-logo.png"], style: "pill" },
+  { name: "Marley", logoSrc: BRAND_LOGOS["marley-logo.png"], style: "pill" },
   { name: "Polycab", style: "pill" },
   { name: "Hindware", style: "pill" },
   { name: "Jaguar", style: "pill" },
-  { name: "Parryware", logoSrc: `${BASE_URL}parryware-logo.png`, style: "pill" },
+  { name: "Parryware", logoSrc: BRAND_LOGOS["parryware-logo.png"], style: "pill" },
   { name: "Johnson", style: "pill" },
   { name: "Sintex", style: "pill" },
-  { name: "Aquatech", logoSrc: `${BASE_URL}aqua.png`, style: "pill" },
-  { name: "Waterflo", logoSrc: `${BASE_URL}waterflo.jpeg`, style: "pill" },
-  { name: "Raksha", logoSrc: `${BASE_URL}raksha-1.png`, style: "pill" },
-  { name: "Thermodrain", logoSrc: `${BASE_URL}thermo.png`, style: "pill" },
-  { name: "Avonplast", logoSrc: `${BASE_URL}avon.png`, style: "pill" },
+  { name: "Aquatech", logoSrc: BRAND_LOGOS["aqua.png"], style: "pill" },
+  { name: "Waterflo", logoSrc: BRAND_LOGOS["waterflo.jpeg"], style: "pill" },
+  { name: "Raksha", logoSrc: BRAND_LOGOS["raksha-1.png"], style: "pill" },
+  { name: "Thermodrain", logoSrc: BRAND_LOGOS["thermo.png"], style: "pill" },
+  { name: "Avonplast", logoSrc: BRAND_LOGOS["avon.png"], style: "pill" },
   { name: "Fibrocast", style: "pill" },
 ];
 

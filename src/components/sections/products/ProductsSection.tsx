@@ -1,8 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Mail } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
-
-const BASE_URL = "/assets/brands/";
+import { BRAND_LOGOS } from "@/brandLogos";
 
 type ProductBrand = {
   name: string;
@@ -218,7 +217,7 @@ export default function ProductsSection() {
               {/* Brands Grid */}
               <div className="mt-8 grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-3">
                 {group.brands.map((brand, brandIdx) => {
-                  const logoUrl = brand.logoFilename ? `${BASE_URL}${brand.logoFilename}` : null;
+                  const logoUrl = brand.logoFilename ? BRAND_LOGOS[brand.logoFilename] : null;
                   return (
                     <motion.div
                       key={`${group.id}-${brand.name}-${brandIdx}`}
