@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Mail } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
-const BASE_URL = "https://bestplumb.in/wp-content/uploads/";
+const BASE_URL = "/assets/brands/";
 
 type ProductBrand = {
   name: string;
@@ -34,22 +34,22 @@ const productGroups: ProductGroup[] = [
     brands: [
       {
         name: "Legrand",
-        logoFilename: "2026/07/Legrand-logo.jpg",
+        logoFilename: "Legrand-logo.jpg",
         description: "Modular switches, MCBs and protection devices, distribution boards, switchgear, cable management, data cabling, door phones, industrial sockets.",
       },
       {
         name: "Norisys",
-        logoFilename: "2026/12/norisys-logo.png",
+        logoFilename: "norisys-logo.png",
         description: "CUBE and SQUARE series switches, sockets, fan regulators, cover plates.",
       },
       {
         name: "Goldmedal",
-        logoFilename: "2026/07/golmedal-1.png",
+        logoFilename: "golmedal-1.png",
         description: "Ceiling, table, pedestal, wall, personal and exhaust fans.",
       },
       {
         name: "Marley",
-        logoFilename: "2026/12/marley-logo.png",
+        logoFilename: "marley-logo.png",
         description: "Large industrial ceiling fans (HVLS), mobile and mist fans, industrial exhaust fans.",
       },
       {
@@ -69,23 +69,23 @@ const productGroups: ProductGroup[] = [
     brands: [
       {
         name: "Sudhakar",
-        logoFilename: "2026/07/sudhakar.png",
+        logoFilename: "sudhakar.png",
         badge: "Authorised Stockist",
         description: "Authorised stockist of Sudhakar pipes and fittings.",
       },
       {
         name: "Astral",
-        logoFilename: "2026/07/Astral-Pipes-Logo-PNG-SVG-Vector-1.png",
+        logoFilename: "Astral-Pipes-Logo-PNG-SVG-Vector-1.png",
         description: "CPVC and lead-free uPVC plumbing, drainage including low-noise, underground, agriculture and cable protection pipes.",
       },
       {
         name: "Waterflo",
-        logoFilename: "2026/07/waterflo.jpeg",
+        logoFilename: "waterflo.jpeg",
         description: "CPVC, uPVC, SWR, underground, agriculture and column pipes, solvent cement.",
       },
       {
         name: "Aquatech",
-        logoFilename: "2026/07/aqua.png",
+        logoFilename: "aqua.png",
         description: "Water and septic tanks, HDPE pipes, hoses, ball valves.",
       },
       {
@@ -110,12 +110,12 @@ const productGroups: ProductGroup[] = [
     brands: [
       {
         name: "Parryware",
-        logoFilename: "2026/12/parryware-logo.png",
+        logoFilename: "parryware-logo.png",
         description: "Sanitaryware, faucets, showers, vanities, water heaters, pipes and fittings.",
       },
       {
         name: "Aquatech",
-        logoFilename: "2026/07/aqua.png",
+        logoFilename: "aqua.png",
         description: "Flush tanks, seat covers, taps.",
       },
       {
