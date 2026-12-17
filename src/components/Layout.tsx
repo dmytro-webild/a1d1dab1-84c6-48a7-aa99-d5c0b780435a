@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarGlassPlate from "@/components/navbars/NavbarGlassPlate";
 import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
+import FloatingActions from "@/components/FloatingActions";
 
 export default function Layout() {
   return (
@@ -10,16 +11,20 @@ export default function Layout() {
           brand="Murthy Industries"
           navItems={[
             {
-              name: "Solutions",
-              href: "#platform"
+              name: "Divisions",
+              href: "#divisions"
             },
             {
               name: "Products",
-              href: "#about"
+              href: "#products"
             },
             {
-              name: "Why Us",
-              href: "#work"
+              name: "Pipe Centralizers",
+              href: "#centralizers"
+            },
+            {
+              name: "Brands",
+              href: "#brands"
             },
             {
               name: "Contact",
@@ -27,11 +32,11 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Get Quote",
+            text: "Request Quote",
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Call Sales",
+            text: "Call +91 95331 13030",
             href: "tel:+919533113030"
           }}
         />
@@ -39,58 +44,71 @@ export default function Layout() {
       <main className="flex-grow" data-button="solid" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
+      <FloatingActions />
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="Murthy Industries"
-          note="Leading manufacturer and stockist of premium building materials, plumbing systems, and sanitary ware in Visakhapatnam."
+          note="Manufacturers and stockists of plumbing and sanitary products since 1994, authorised stockist of Sudhakar Pipes and Fittings. Sister firm Murthy Sales Corporation for electrical solutions."
           columns={[
             {
-              title: "Products & Solutions",
+              title: "Plumbing Materials",
               links: [
                 {
-                  text: "Pipes & Fittings",
-                  href: "#about"
+                  text: "PVC, UPVC, CPVC & SWR",
+                  href: "#products"
                 },
                 {
-                  text: "Sanitary Ware",
-                  href: "#about"
+                  text: "HDPE & PPR Pipes",
+                  href: "#products"
                 },
                 {
-                  text: "Industrial Supply",
-                  href: "#platform"
+                  text: "Pipe Centralizers",
+                  href: "#centralizers"
+                },
+                {
+                  text: "murthyindustries.murthy@gmail.com",
+                  href: "mailto:murthyindustries.murthy@gmail.com"
                 }
               ]
             },
             {
-              title: "Company",
+              title: "Electrical Solutions",
               links: [
                 {
-                  text: "About Us",
-                  href: "#about"
+                  text: "Murthy Sales Corporation",
+                  href: "#divisions"
                 },
                 {
-                  text: "Why Choose Us",
-                  href: "#work"
+                  text: "Wires, Cables & Conduits",
+                  href: "#products"
                 },
                 {
-                  text: "Contact Us",
-                  href: "#contact"
+                  text: "Switches & Modular Fittings",
+                  href: "#products"
+                },
+                {
+                  text: "murthysalescorp@gmail.com",
+                  href: "mailto:murthysalescorp@gmail.com"
                 }
               ]
             }
           ]}
           socials={[
             {
-              text: "Phone",
+              text: "+91 95331 13030",
               href: "tel:+919533113030"
             },
             {
-              text: "Email",
-              href: "mailto:murthysalescorp@gmail.com"
+              text: "+91 93931 02792",
+              href: "tel:+919393102792"
+            },
+            {
+              text: "WhatsApp",
+              href: "https://wa.me/919533113030"
             }
           ]}
-          copyright="© 2026 Murthy Industries. All rights reserved."
-          legal="Privacy Policy, Terms of Service"
+          copyright="© 2026 Murthy Industries & Murthy Sales Corporation. All rights reserved."
+          legal="Plot No. F-6, D-Block, Autonagar APIE, near Old Gajuwaka, Visakhapatnam 530012"
         />
       </footer>
     </div>
