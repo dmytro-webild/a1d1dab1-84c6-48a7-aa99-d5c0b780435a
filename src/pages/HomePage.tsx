@@ -96,7 +96,7 @@ export default function HomePage() {
             {
               label: "Sanitary & CP",
               title: "Sanitary Ware & CP Fittings",
-              description: "Comprehensive range of sanitary ware, chromium-plated (CP) fittings, and modern bathroom accessories from authorised brands.",
+              description: "Comprehensive range of sanitary ware, chromium-plated (CP) fittings, and modern bathroom accessories from known brands.",
               imageSrc: "https://img.b2bpic.net/free-photo/small-bathroom-with-modern-style-ai-generated_23-2150694876.jpg",
               imageAlt: "Small bathroom with modern style ai generated",
               cta: {
@@ -140,7 +140,7 @@ export default function HomePage() {
             {
               label: "Manufacturing",
               title: "In-House Pipe Centralizers",
-              description: "Pipe centralizers manufactured in-house to exact tolerances for casing pipe alignment and stability."
+              description: "Pipe centralizers manufactured in-house for casing pipe alignment and stability."
             },
             {
               label: "Custom Sizing",
@@ -155,7 +155,7 @@ export default function HomePage() {
             {
               label: "Specialised Works",
               title: "Perforation, Slotting & Chamfering",
-              description: "Precision perforation and slotting job works along with PVC chamfer strips tailored to engineering specifications."
+              description: "Precision perforation and slotting job works along with PVC chamfer strips."
             }
           ]}
         />
@@ -164,7 +164,7 @@ export default function HomePage() {
       {/* Moving Brand Row */}
       <div id="brands" data-webild-section="AboutCentredStatementLogos" data-webild-section-id="AboutCentredStatementLogos-1" data-section="brands">
         <AboutCentredStatementLogos
-          label="Authorised Stockist & Brand Partners"
+          label="Brands We Deal With"
           title="Trusted Brand Inventory"
           description="Authorised stockist of Sudhakar Pipes and Fittings, dealing in genuine plumbing, sanitary, and electrical brands."
           wordmarks={brandWordmarks}
@@ -176,7 +176,7 @@ export default function HomePage() {
         <ContactDarkFormCardTerminal
           label="Direct Sales & Quotes"
           title="Contact K. Surya"
-          description="Get prompt wholesale quotes for Plumbing materials (Murthy Industries) and Electrical requirements (Murthy Sales Corporation)."
+          description="Get prompt quotes for Plumbing materials (Murthy Industries) and Electrical requirements (Murthy Sales Corporation)."
           itemsTitle="Contact & Address Details"
           items={[
             "Contact Person: K. Surya",

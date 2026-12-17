@@ -49,6 +49,7 @@ export default function Layout() {
         <FooterNotchReveal
           brand="Murthy Industries"
           note="Manufacturers and stockists of plumbing and sanitary products since 1994, authorised stockist of Sudhakar Pipes and Fittings. Sister firm Murthy Sales Corporation for electrical solutions."
+          membership="Proud member of BNI Futurz and Rotary."
           columns={[
             {
               title: "Plumbing Materials",
