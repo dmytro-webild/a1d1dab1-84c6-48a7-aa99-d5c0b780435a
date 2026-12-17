@@ -5,6 +5,7 @@ import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYa
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import DivisionsTwoPaths from "@/components/sections/divisions/DivisionsTwoPaths";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
+import ModelErrorBoundary from "@/components/kit/ModelErrorBoundary";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 import type { Wordmark } from "@/components/kit/WordmarkMarquee";
 
@@ -32,10 +33,12 @@ export default function HomePage() {
   return (
     <>
       {/* Dark 3D Animated Pipe Particle Stage */}
-      <ParticleYardStage
-        introDelay={2.1}
-        variant="pipes"
-      />
+      <ModelErrorBoundary fallback={<div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--deep,#052424),black_72%)]" />}>
+        <ParticleYardStage
+          introDelay={2.1}
+          variant="pipes"
+        />
+      </ModelErrorBoundary>
 
       <LoaderNotchSplit
         brand="Murthy Industries"

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { PARTICLE_SETS, type ParticleSet, type ShapeBuilder, type ShapeResult } from "@/components/kit/particleShapes";
 import { ALETHIA_HERO, ALETHIA_HERO_SMALL, ALETHIA_ROLES, contourField, type AlethiaRole } from "@/components/kit/particleShapes/alethiaHero";
+import { isWebGLAvailable } from "@/utils/webgl";
 
 type ParticleBlockProps = { role: AlethiaRole; delay?: number; fallback?: string; fitTo?: string; haze?: number; shape?: (variant: string) => ShapeBuilder | undefined; settle?: boolean; yaw?: number; turn?: number; fill?: number; together?: boolean; className?: string };
 
@@ -406,7 +407,17 @@ export default function ParticleBlock({ role, delay = 0, fallback = "earth", fit
 
     const start = () => {
       if (renderer || disposed) return;
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      if (!isWebGLAvailable(canvas)) {
+        ready();
+        return;
+      }
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      } catch (e) {
+        console.warn("ParticleBlock WebGL creation failed:", e);
+        ready();
+        return;
+      }
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
       u.uPR.value = renderer.getPixelRatio();
       readColors();
@@ -459,8 +470,8 @@ export default function ParticleBlock({ role, delay = 0, fallback = "earth", fit
       observer.disconnect();
       resize.disconnect();
       removeEventListener("pointermove", onPointer);
-      geo.dispose();
-      mat.dispose();
+      geo?.dispose();
+      mat?.dispose();
       renderer?.dispose();
     };
   }, [role, delay, fallback, fitTo, haze, shape, settle, yaw, turn, fill, together, ready]);

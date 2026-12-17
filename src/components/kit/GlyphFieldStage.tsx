@@ -7,6 +7,7 @@ import { useWebildHold } from "@/components/kit/webildReady";
 import { GLYPH_MOBILE_POSE, GLYPH_SETS } from "@/components/kit/glyphShapes";
 import GlyphDust from "@/components/kit/GlyphDust";
 import type { ParticleSet } from "@/components/kit/particleShapes";
+import { isWebGLAvailable } from "@/utils/webgl";
 
 type GlyphFieldStageProps = { introDelay?: number; variant?: string; set?: ParticleSet; className?: string };
 
@@ -122,8 +123,27 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
     const N = small ? 16000 : 24000;
     const CELL = small ? 6 : 7;
     let disposed = false;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let geo: THREE.BufferGeometry | null = null;
+    let pointMat: THREE.ShaderMaterial | null = null;
+    let glyphMat: THREE.ShaderMaterial | null = null;
+    let quad: THREE.Mesh | null = null;
+    let atlas: THREE.CanvasTexture | null = null;
+    let field: THREE.WebGLRenderTarget | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    if (!isWebGLAvailable(canvas)) {
+      firstFrame();
+      return;
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("GlyphFieldStage WebGL creation failed:", e);
+      firstFrame();
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
     renderer.setClearColor(0, 0);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
@@ -135,7 +155,7 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
       dust.set([(rnd() - 0.5) * 30, (rnd() - 0.5) * 16, (rnd() - 0.5) * 14 - 3], i * 3);
       seed.set([rnd(), rnd()], i * 2);
     }
-    const geo = new THREE.BufferGeometry();
+    geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(dust, 3));
     geo.setAttribute("aDust", new THREE.BufferAttribute(dust, 3));
     geo.setAttribute("aHero", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
@@ -143,7 +163,7 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
     geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 80);
 
-    const pointMat = new THREE.ShaderMaterial({
+    pointMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 }, uCalm: { value: reduced ? 0 : 1 }, uIntro: { value: reduced ? 1 : 0 }, uMix: { value: 0 }, uFly: { value: 0 },
         uHeroS: { value: 3 }, uCloseS: { value: 4 }, uPower: { value: 0 }, uSize: { value: small ? 16 : 20 }, uCam: { value: 13.5 },
@@ -165,12 +185,12 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
     let closeBox = [1, 1, 1];
     let ready = 0;
 
-    const field = new THREE.WebGLRenderTarget(1, 1, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
+    field = new THREE.WebGLRenderTarget(1, 1, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
 
     const atlasCanvas = document.createElement("canvas");
     atlasCanvas.width = 512;
     atlasCanvas.height = 32;
-    const atlas = new THREE.CanvasTexture(atlasCanvas);
+    atlas = new THREE.CanvasTexture(atlasCanvas);
     atlas.minFilter = THREE.LinearMipmapLinearFilter;
     const font = getComputedStyle(host).getPropertyValue("--font-label").trim() || "monospace";
     const drawAtlas = () => {
@@ -189,7 +209,7 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
 
     const trail = Array.from({ length: TRAIL }, () => new THREE.Vector3(-999, -999, 0));
     const trailTime = trail.map(() => -1e9);
-    const glyphMat = new THREE.ShaderMaterial({
+    glyphMat = new THREE.ShaderMaterial({
       uniforms: {
         uField: { value: field.texture }, uAtlas: { value: atlas }, uGrid: { value: new THREE.Vector2(1, 1) }, uView: { value: new THREE.Vector2(1, 1) },
         uPR: { value: renderer.getPixelRatio() }, uLift: { value: 0 }, uAlpha: { value: 1 }, uHot: { value: 0 },
@@ -201,7 +221,7 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
       depthWrite: false,
       blending: THREE.NoBlending,
     });
-    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), glyphMat);
+    quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), glyphMat);
     quad.frustumCulled = false;
     const glyphScene = new THREE.Scene();
     glyphScene.add(quad);
@@ -460,13 +480,13 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
       removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       removeEventListener("resize", resize);
-      geo.dispose();
-      pointMat.dispose();
-      glyphMat.dispose();
-      quad.geometry.dispose();
-      atlas.dispose();
-      field.dispose();
-      renderer.dispose();
+      geo?.dispose();
+      pointMat?.dispose();
+      glyphMat?.dispose();
+      quad?.geometry?.dispose();
+      atlas?.dispose();
+      field?.dispose();
+      renderer?.dispose();
     };
   }, [introDelay, variant, custom, firstFrame]);
 
