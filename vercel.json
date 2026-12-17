@@ -1,5 +1,32 @@
 {
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/we-deal-with",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/we-deal-with/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/((?!assets/|favicon\\.svg|index\\.html$).+)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

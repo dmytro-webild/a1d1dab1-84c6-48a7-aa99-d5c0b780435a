@@ -232,6 +232,8 @@ function App() {
                 return <Route key={route.path} path={route.path} element={<Page />} />
               })}
             </Route>
+            <Route path="/products" element={<Navigate to="/" replace />} />
+            <Route path="/we-deal-with" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
