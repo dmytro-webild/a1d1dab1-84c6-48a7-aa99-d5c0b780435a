@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 export type WordmarkStyle = "spaced" | "serif" | "soft" | "condensed" | "pill" | "wide" | "serif-caps" | "caps";
-export type Wordmark = { name: string; note?: string; style?: WordmarkStyle };
+export type Wordmark = { name: string; logoSrc?: string; note?: string; style?: WordmarkStyle };
 
 const LOOK: Record<WordmarkStyle, string> = {
   spaced: "font-[family-name:var(--font-heading)] tracking-[0.12em]",
@@ -15,7 +15,27 @@ const LOOK: Record<WordmarkStyle, string> = {
 };
 
 const WordmarkItem = ({ item }: { item: Wordmark }) => {
-  const style = item.style ?? "spaced";
+  const style = item.style ?? "pill";
+  if (item.logoSrc) {
+    return (
+      <div className="inline-flex items-center gap-[0.75rem] whitespace-nowrap">
+        <div className="inline-flex h-[3.25rem] min-w-[7rem] items-center justify-center rounded-xl bg-white px-4 py-2 shadow-sm border border-border/30">
+          <img
+            src={item.logoSrc}
+            alt={item.name}
+            loading="lazy"
+            decoding="async"
+            className="max-h-[2rem] w-auto max-w-[8.5rem] object-contain"
+          />
+        </div>
+        {item.note && (
+          <span className="rounded-full border border-accent/40 bg-accent/20 px-2.5 py-1 font-mono text-[0.65em] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground">
+            {item.note}
+          </span>
+        )}
+      </div>
+    );
+  }
   return (
     <div className={`inline-flex items-center gap-[0.5em] whitespace-nowrap text-[clamp(1.25rem,2vw,1.875rem)] ${LOOK[style]}`}>
       <p>{item.name}</p>
@@ -34,7 +54,7 @@ export default function WordmarkMarquee({ items, className = "", run = "35s" }: 
       <ul style={{ "--run": run } as CSSProperties} className="flex w-max items-center animate-marquee">
         {[0, 1].map((copy) =>
           items.map((item, i) => (
-            <li key={`${copy}-${i}`} aria-hidden={copy > 0 ? "true" : undefined} className="pr-[6vw]">
+            <li key={`${copy}-${i}`} aria-hidden={copy > 0 ? "true" : undefined} className="pr-[4vw] sm:pr-[6vw]">
               <WordmarkItem item={item} />
             </li>
           )),
@@ -43,4 +63,3 @@ export default function WordmarkMarquee({ items, className = "", run = "35s" }: 
     </div>
   );
 }
-

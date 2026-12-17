@@ -1,6 +1,6 @@
 import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
 import AboutCentredStatementLogos from "@/components/sections/about/AboutCentredStatementLogos";
-import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
+import ProductsSection from "@/components/sections/products/ProductsSection";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import DivisionsTwoPaths from "@/components/sections/divisions/DivisionsTwoPaths";
@@ -9,23 +9,27 @@ import ModelErrorBoundary from "@/components/kit/ModelErrorBoundary";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 import type { Wordmark } from "@/components/kit/WordmarkMarquee";
 
+const BASE_URL = "https://bestplumb.in/wp-content/uploads/";
+
 const brandWordmarks: Wordmark[] = [
-  { name: "Sudhakar", note: "Authorised Stockist", style: "pill" },
-  { name: "Astral", style: "pill" },
+  { name: "Sudhakar", logoSrc: `${BASE_URL}2026/07/sudhakar.png`, note: "Authorised Stockist", style: "pill" },
+  { name: "Astral", logoSrc: `${BASE_URL}2026/07/Astral-Pipes-Logo-PNG-SVG-Vector-1.png`, style: "pill" },
   { name: "Supreme", style: "pill" },
-  { name: "Goldmedal", style: "pill" },
-  { name: "Legrand", style: "pill" },
+  { name: "Goldmedal", logoSrc: `${BASE_URL}2026/07/golmedal-1.png`, style: "pill" },
+  { name: "Legrand", logoSrc: `${BASE_URL}2026/07/Legrand-logo.jpg`, style: "pill" },
+  { name: "Norisys", logoSrc: `${BASE_URL}2026/12/norisys-logo.png`, style: "pill" },
+  { name: "Marley", logoSrc: `${BASE_URL}2026/12/marley-logo.png`, style: "pill" },
   { name: "Polycab", style: "pill" },
   { name: "Hindware", style: "pill" },
   { name: "Jaguar", style: "pill" },
-  { name: "Parryware", style: "pill" },
+  { name: "Parryware", logoSrc: `${BASE_URL}2026/12/parryware-logo.png`, style: "pill" },
   { name: "Johnson", style: "pill" },
   { name: "Sintex", style: "pill" },
-  { name: "Aquatech", style: "pill" },
-  { name: "Waterflo", style: "pill" },
-  { name: "Raksha", style: "pill" },
-  { name: "Thermodrain", style: "pill" },
-  { name: "Avonplast", style: "pill" },
+  { name: "Aquatech", logoSrc: `${BASE_URL}2026/07/aqua.png`, style: "pill" },
+  { name: "Waterflo", logoSrc: `${BASE_URL}2026/07/waterflo.jpeg`, style: "pill" },
+  { name: "Raksha", logoSrc: `${BASE_URL}2026/07/raksha-1.png`, style: "pill" },
+  { name: "Thermodrain", logoSrc: `${BASE_URL}2026/07/thermo.png`, style: "pill" },
+  { name: "Avonplast", logoSrc: `${BASE_URL}2026/07/avon.png`, style: "pill" },
   { name: "Fibrocast", style: "pill" },
 ];
 
@@ -68,69 +72,8 @@ export default function HomePage() {
       </div>
 
       {/* Products Section */}
-      <div id="products" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="products" data-gallery>
-        <FeaturesExpandCards
-          label="Comprehensive Portfolio"
-          title="Complete Plumbing & Electrical Products"
-          description="Full inventory of high-performance piping materials, sanitary ware, CP fittings, and electrical solutions."
-          items={[
-            {
-              label: "Piping Systems",
-              title: "Pipes & Fittings Range",
-              description: "Complete inventory of PVC, UPVC, CPVC, SWR, HDPE, and PPR pipes and fittings for domestic, commercial, and industrial plumbing installations.",
-              imageSrc: "https://img.b2bpic.net/free-photo/storehouse_1127-3280.jpg",
-              imageAlt: "storehouse",
-              cta: {
-                text: "Inquire Plumbing",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Storage & Control",
-              title: "Water Storage & Valves",
-              description: "Heavy-duty water storage tanks, industrial and domestic valves, PTMT faucets, and durable flow control hardware.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-brewery-factory-interior-pipe-lines-other-equipment-tool-plant-workshop-industrial-background-metal-pipes-closeup-industrial-plant-inside-view-maze-pipes-background_645730-188.jpg",
-              imageAlt: "Modern brewery factory interior pipe lines and other equipment tool in plant workshop Industrial background Metal pipes ",
-              cta: {
-                text: "Inquire Hardware",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Sanitary & CP",
-              title: "Sanitary Ware & CP Fittings",
-              description: "Comprehensive range of sanitary ware, chromium-plated (CP) fittings, and modern bathroom accessories from known brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/small-bathroom-with-modern-style-ai-generated_23-2150694876.jpg",
-              imageAlt: "Small bathroom with modern style ai generated",
-              cta: {
-                text: "Inquire Sanitary",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Electrical Solutions",
-              title: "Wires, Cables & Switches",
-              description: "Sister firm Murthy Sales Corporation supplies industrial and residential wires, cables, conduits, and modular switches.",
-              imageSrc: "https://img.b2bpic.net/free-photo/colorful-plastic-polymer-granules-cable_93675-129837.jpg",
-              imageAlt: "Colorful Plastic Polymer Granules for cable",
-              cta: {
-                text: "Inquire Electrical",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Specialised Supply",
-              title: "FRP Gratings, Custom PVC & Hoses",
-              description: "FRP manhole covers and gratings up to E600, customized diameter PVC pipes, perforation and slotting job works, PVC chamfer strips, and hoses.",
-              imageSrc: "https://img.b2bpic.net/free-photo/lights-city-square-floor_1359-794.jpg",
-              imageAlt: "lights on the city square floor",
-              cta: {
-                text: "Inquire Custom Works",
-                href: "#contact"
-              }
-            }
-          ]}
-        />
+      <div id="products" data-webild-section="ProductsSection" data-webild-section-id="ProductsSection-1" data-section="products">
+        <ProductsSection />
       </div>
 
       {/* Feature Section: In-House Pipe Centralizers */}
