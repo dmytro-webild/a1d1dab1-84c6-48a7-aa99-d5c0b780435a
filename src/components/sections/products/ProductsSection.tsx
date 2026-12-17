@@ -16,6 +16,7 @@ type ProductGroup = {
   title: string;
   firm: string;
   email: string;
+  emailButtonLabel: string;
   description: string;
   icon: string;
   brands: ProductBrand[];
@@ -27,6 +28,7 @@ const productGroups: ProductGroup[] = [
     title: "Electrical Solutions",
     firm: "Murthy Sales Corporation",
     email: "murthysalescorp@gmail.com",
+    emailButtonLabel: "Email Electrical",
     icon: "⚡",
     description: "Industrial and residential wires, cables, conduits, modular switches, and power distribution systems.",
     brands: [
@@ -52,7 +54,6 @@ const productGroups: ProductGroup[] = [
       },
       {
         name: "Polycab",
-        badge: "Name Only",
         description: "Wires and cables.",
       },
     ],
@@ -62,6 +63,7 @@ const productGroups: ProductGroup[] = [
     title: "Plumbing Materials",
     firm: "Murthy Industries",
     email: "murthyindustries.murthy@gmail.com",
+    emailButtonLabel: "Email Plumbing",
     icon: "💧",
     description: "Authorised stockist of Sudhakar pipes and fittings, CPVC, uPVC, SWR, HDPE, PPR pipes, tanks, and valves.",
     brands: [
@@ -88,7 +90,6 @@ const productGroups: ProductGroup[] = [
       },
       {
         name: "Supreme & Sintex",
-        badge: "Name Only",
         description: "Water storage tanks.",
       },
       {
@@ -103,6 +104,7 @@ const productGroups: ProductGroup[] = [
     title: "Sanitary Ware & CP Fittings",
     firm: "Murthy Industries",
     email: "murthyindustries.murthy@gmail.com",
+    emailButtonLabel: "Email Sanitary",
     icon: "🛁",
     description: "Sanitaryware, faucets, showers, vanities, water heaters, PTMT products, and FRP manhole covers.",
     brands: [
@@ -118,7 +120,6 @@ const productGroups: ProductGroup[] = [
       },
       {
         name: "PTMT and FRP Products",
-        badge: "Name Only",
         description: "PTMT faucets, FRP manhole covers and gratings up to E600, gully covers.",
       },
     ],
@@ -195,15 +196,23 @@ export default function ProductsSection() {
                   </p>
                 </div>
 
-                <a
-                  href={`mailto:${group.email}`}
-                  className="btn-primary min-h-[2.5rem] self-start md:self-auto tracking-[0.08em]"
-                >
-                  <div className="btn-label flex items-center justify-center gap-2 font-mono text-[length:var(--text-small)]">
-                    <Mail className="size-3.5 shrink-0" />
-                    <span>Inquire: {group.email}</span>
-                  </div>
-                </a>
+                <div className="flex flex-col items-start gap-1.5 self-start md:items-end md:self-auto shrink-0 w-full sm:w-auto">
+                  <a
+                    href={`mailto:${group.email}`}
+                    className="btn-primary min-h-[2.5rem] tracking-[0.05em] sm:tracking-[0.08em] w-full sm:w-auto px-4"
+                  >
+                    <div className="btn-label flex items-center justify-center gap-2 font-mono text-xs sm:text-[length:var(--text-small)] whitespace-nowrap">
+                      <Mail className="size-3.5 shrink-0" />
+                      <span>{group.emailButtonLabel}</span>
+                    </div>
+                  </a>
+                  <a
+                    href={`mailto:${group.email}`}
+                    className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground [overflow-wrap:anywhere] break-all max-w-full text-left md:text-right"
+                  >
+                    {group.email}
+                  </a>
+                </div>
               </div>
 
               {/* Brands Grid */}
