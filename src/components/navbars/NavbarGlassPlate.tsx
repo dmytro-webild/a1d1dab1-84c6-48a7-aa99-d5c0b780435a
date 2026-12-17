@@ -34,7 +34,7 @@ const NavbarGlassPlate = ({ brand, logoSrc, navItems, primaryButton, secondaryBu
         transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 }}
         className="fixed inset-x-0 top-[1.5625rem] z-50 flex justify-center px-[var(--gutter)] lg:top-[2.875rem]"
       >
-        <div className="flex w-full max-w-[58.75rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-deep/30 p-[0.5rem] pl-[1rem] text-deep-foreground backdrop-blur-[30px] lg:p-[1.125rem]">
+        <div className="flex w-full max-w-[78rem] items-center justify-between gap-[clamp(0.75rem,1.5vw,1.5rem)] rounded-[var(--radius)] bg-deep/30 p-[0.5rem] pl-[1rem] text-deep-foreground backdrop-blur-[30px] lg:p-[1.125rem]">
           <a href="#" className="flex min-w-0 shrink-0 items-center gap-[0.5rem]">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.6rem] w-auto max-w-[9rem] object-contain" />
@@ -44,7 +44,7 @@ const NavbarGlassPlate = ({ brand, logoSrc, navItems, primaryButton, secondaryBu
           </a>
 
           {navItems.length > 0 && (
-            <ul className="hidden min-w-0 items-center gap-[clamp(1rem,1.6vw,1.5rem)] md:flex">
+            <ul className="hidden shrink-0 items-center gap-[clamp(0.75rem,1.4vw,1.5rem)] md:flex">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
                   <a href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] font-[450] leading-none transition-colors duration-300 hover:text-accent">
