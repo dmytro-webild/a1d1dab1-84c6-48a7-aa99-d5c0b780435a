@@ -74,9 +74,12 @@ export default function DivisionsTwoPaths() {
               >
                 <div className="btn-label flex items-center justify-center gap-2 font-mono text-[length:var(--text-small)]">
                   <Mail className="size-4 shrink-0" />
-                  <span>murthyindustries.murthy@gmail.com</span>
+                  <span>Email Plumbing</span>
                 </div>
               </a>
+              <p className="mt-2.5 text-center font-mono text-[length:var(--text-small)] text-muted-foreground break-all">
+                murthyindustries.murthy@gmail.com
+              </p>
             </div>
           </motion.div>
 
@@ -132,9 +135,12 @@ export default function DivisionsTwoPaths() {
               >
                 <div className="btn-label flex items-center justify-center gap-2 font-mono text-[length:var(--text-small)]">
                   <Mail className="size-4 shrink-0" />
-                  <span>murthysalescorp@gmail.com</span>
+                  <span>Email Electrical</span>
                 </div>
               </a>
+              <p className="mt-2.5 text-center font-mono text-[length:var(--text-small)] text-muted-foreground break-all">
+                murthysalescorp@gmail.com
+              </p>
             </div>
           </motion.div>
         </div>

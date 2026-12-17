@@ -14,6 +14,7 @@ type FooterNotchRevealProps = {
   brand: string;
   logoSrc?: string;
   note?: string;
+  membership?: string;
   columns?: Column[];
   socials?: Link[];
   copyright?: string;
@@ -22,7 +23,7 @@ type FooterNotchRevealProps = {
   className?: string;
 };
 
-const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], copyright, legal, ariaLabel, className }: FooterNotchRevealProps) => {
+const FooterNotchReveal = ({ brand, logoSrc, note, membership, columns = [], socials = [], copyright, legal, ariaLabel, className }: FooterNotchRevealProps) => {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
@@ -42,6 +43,7 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                 )}
               </a>
               {note && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/70">{note}</p>}
+              {membership && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] font-medium leading-[1.45] text-deep-foreground/90">{membership}</p>}
             </div>
 
             {(columns.length > 0 || socials.length > 0) && (
