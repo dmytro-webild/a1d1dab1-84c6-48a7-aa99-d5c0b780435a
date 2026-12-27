@@ -94,8 +94,8 @@ const LoaderNotchSplit = ({ brand = "Studio", onComplete }: LoaderNotchSplitProp
     };
 
     const styles = top.current ? getComputedStyle(top.current) : null;
-    const ink = styles?.getPropertyValue("--foreground").trim() || "#052424";
-    const paper = styles?.getPropertyValue("--card").trim() || "#f0f0f0";
+    const ink = styles?.getPropertyValue("--foreground").trim() || "#131a2c";
+    const paper = styles?.getPropertyValue("--card").trim() || "#f4f1ea";
     const animations: Animation[] = [];
     chars.current.forEach((row) =>
       row.forEach((el, i) => {
