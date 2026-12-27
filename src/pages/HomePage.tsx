@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Pic from "@/components/Pic";
 
 type Item = { n: string; g: number; q?: string; b?: string };
 type Product = { g: number; img: string; name: string; note: string; words: string; cut?: boolean };
 
 const wa = (m: string) => "https://wa.me/919533113030?text=" + encodeURIComponent(m);
 const GROUPS = ["Electrical", "Plumbing", "Sanitary", "Made by us"];
-const PIC = (name: string) => `/img/${name}.svg`;
 const BRANDS: [string, string][][] = [
   [["legrand", "Legrand"], ["goldmedal", "Goldmedal"], ["polycab", "Polycab"], ["norisys", "Norisys"], ["marley", "Marley"]],
   [["sudhakar", "Sudhakar"], ["astral", "Astral Pipes"], ["supreme", "Supreme"], ["prince", "Prince"], ["waterflo", "Waterflo"], ["aquatech", "Aquatech"], ["sintex", "Sintex"], ["avonplast", "Avonplast"], ["raksha", "Raksha"], ["thermodrain", "Thermodrain"]],
@@ -133,7 +133,7 @@ export default function HomePage() {
       <header className="top" data-webild-section="Header">
         <div className="in">
           <a href="#top" aria-label="Murthy Industries, home">
-            <img src={PIC("logo")} alt="Murthy Industries" />
+            <Pic name="logo" alt="Murthy Industries" />
           </a>
           <nav aria-label="Main">
             <a href="#products">Products</a>
@@ -178,15 +178,15 @@ export default function HomePage() {
           </div>
           <div className="tri">
             <a className="k0" href="#products" onClick={() => { setCat(0); setQ(""); }}>
-              <img src={PIC("switch")} alt="Switch board in a living room" />
+              <Pic name="switch" alt="Switch board in a living room" />
               <b>Electrical</b>
             </a>
             <a className="k1" href="#products" onClick={() => { setCat(1); setQ(""); }}>
-              <img src={PIC("hero")} alt="Water tank and pipes on a rooftop" />
+              <Pic name="hero" alt="Water tank and pipes on a rooftop" />
               <b>Plumbing</b>
             </a>
             <a className="k2" href="#products" onClick={() => { setCat(2); setQ(""); }}>
-              <img src={PIC("bathroom")} alt="Modern bathroom with toilet and basin" />
+              <Pic name="bathroom" alt="Modern bathroom with toilet and basin" />
               <b>Sanitary</b>
             </a>
           </div>
@@ -225,7 +225,7 @@ export default function HomePage() {
               {shown.map((p) => (
                 <article key={p.name}>
                   <div className={p.cut ? "ph c" : "ph"}>
-                    <img src={`/img/${p.img}.svg`} alt={p.name} loading="lazy" />
+                    <Pic name={p.img} alt={p.name} />
                   </div>
                   <h3>{p.name}</h3>
                   <p>{p.g === 3 ? "Made in our own workshop" : p.note}</p>
@@ -287,7 +287,7 @@ export default function HomePage() {
               {PROBLEMS[prob].map(([img, title, note]) => (
                 <article key={title}>
                   <div className="ph">
-                    <img src={`/img/${img}.svg`} alt={title} loading="lazy" />
+                    <Pic name={img} alt={title} />
                   </div>
                   <div className="body">
                     <h3>{title}</h3>
@@ -318,7 +318,7 @@ export default function HomePage() {
                   <div className="lg">
                     {row.map(([id, label]) => (
                       <div className="logo" key={id}>
-                        <img src={`/logos/${id}.svg`} alt={label} loading="lazy" />
+                        <Pic name={id} alt={label} />
                       </div>
                     ))}
                   </div>
@@ -337,7 +337,7 @@ export default function HomePage() {
               {PRODUCTS.filter((p) => p.g === 3).map((p) => (
                 <article key={p.name}>
                   <div className={p.cut ? "ph c" : "ph"}>
-                    <img src={`/img/${p.img}.svg`} alt={p.name} loading="lazy" />
+                    <Pic name={p.img} alt={p.name} />
                   </div>
                   <h3>{p.name}</h3>
                   <p>{p.note}</p>
