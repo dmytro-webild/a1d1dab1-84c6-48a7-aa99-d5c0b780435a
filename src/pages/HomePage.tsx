@@ -132,7 +132,7 @@ export default function HomePage() {
       <header className="top" data-webild-section="Header">
         <div className="in">
           <a href="#top" aria-label="Murthy Industries, home">
-            <img src="/img/logo.svg" alt="Murthy Industries" />
+            <img src="https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24062.jpg" alt="Man an electrical technician working in a switchboard with fuses" />
           </a>
           <nav aria-label="Main">
             <a href="#products">Products</a>
@@ -181,11 +181,11 @@ export default function HomePage() {
               <b>Electrical</b>
             </a>
             <a className="k1" href="#products" onClick={() => { setCat(1); setQ(""); }}>
-              <img src="/img/hero.svg" alt="Water tank and pipes on a rooftop" />
+              <img src="https://img.b2bpic.net/free-photo/metal-chimney-sky_1150-12608.jpg" alt="metal chimney and sky" />
               <b>Plumbing</b>
             </a>
             <a className="k2" href="#products" onClick={() => { setCat(2); setQ(""); }}>
-              <img src="/img/bathroom.svg" alt="Modern bathroom with toilet and basin" />
+              <img src="https://img.b2bpic.net/free-photo/bathroom-with-two-bars-fine-soap-near-washbasin-hygiene-care_169016-15611.jpg" alt="Bathroom with two bars of fine soap near the washbasin. Hygiene and care" />
               <b>Sanitary</b>
             </a>
           </div>
