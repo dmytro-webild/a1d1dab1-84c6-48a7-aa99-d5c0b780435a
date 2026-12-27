@@ -5,6 +5,7 @@ type Product = { g: number; img: string; name: string; note: string; words: stri
 
 const wa = (m: string) => "https://wa.me/919533113030?text=" + encodeURIComponent(m);
 const GROUPS = ["Electrical", "Plumbing", "Sanitary", "Made by us"];
+const PIC = (name: string) => `/img/${name}.svg`;
 const BRANDS: [string, string][][] = [
   [["legrand", "Legrand"], ["goldmedal", "Goldmedal"], ["polycab", "Polycab"], ["norisys", "Norisys"], ["marley", "Marley"]],
   [["sudhakar", "Sudhakar"], ["astral", "Astral Pipes"], ["supreme", "Supreme"], ["prince", "Prince"], ["waterflo", "Waterflo"], ["aquatech", "Aquatech"], ["sintex", "Sintex"], ["avonplast", "Avonplast"], ["raksha", "Raksha"], ["thermodrain", "Thermodrain"]],
@@ -132,7 +133,7 @@ export default function HomePage() {
       <header className="top" data-webild-section="Header">
         <div className="in">
           <a href="#top" aria-label="Murthy Industries, home">
-            <img src="https://img.b2bpic.net/free-photo/carpenter-tools-edges-table_23-2148180546.jpg" alt="Carpenter tools at edges of table" />
+            <img src={PIC("logo")} alt="Murthy Industries" />
           </a>
           <nav aria-label="Main">
             <a href="#products">Products</a>
@@ -177,15 +178,15 @@ export default function HomePage() {
           </div>
           <div className="tri">
             <a className="k0" href="#products" onClick={() => { setCat(0); setQ(""); }}>
-              <img src="/img/switch.svg" alt="Switch board in a living room" />
+              <img src={PIC("switch")} alt="Switch board in a living room" />
               <b>Electrical</b>
             </a>
             <a className="k1" href="#products" onClick={() => { setCat(1); setQ(""); }}>
-              <img src="https://img.b2bpic.net/free-photo/view-tank-container-water-storage_23-2151748340.jpg" alt="View of tank/container for water storage" />
+              <img src={PIC("hero")} alt="Water tank and pipes on a rooftop" />
               <b>Plumbing</b>
             </a>
             <a className="k2" href="#products" onClick={() => { setCat(2); setQ(""); }}>
-              <img src="https://img.b2bpic.net/free-photo/small-bathroom-with-modern-design-style_23-2150700254.jpg" alt="Small bathroom with modern design style" />
+              <img src={PIC("bathroom")} alt="Modern bathroom with toilet and basin" />
               <b>Sanitary</b>
             </a>
           </div>
