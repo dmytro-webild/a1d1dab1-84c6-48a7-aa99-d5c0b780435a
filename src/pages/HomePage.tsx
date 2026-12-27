@@ -37,7 +37,7 @@ const PROBLEMS: [string, string, string][][] = [
 const FAQS: [string, string][] = [
   ["Do you deliver outside Visakhapatnam?", "Yes. Tell us your town and what you need on WhatsApp. We arrange delivery for sites all over India."],
   ["Can I send a handwritten list or a photo?", "Yes. Send a clear photo of your list or the problem at your site on WhatsApp and we will suggest the right material and price."],
-  ["Can I compare brands before ordering?", "Yes. We stock 20 brands across electrical, plumbing and sanitary so you can compare options and buy everything from one contact."],
+  ["Can I compare brands before ordering?", "Yes. We sell 20 brands across electrical, plumbing and sanitary so you can compare options and buy everything from one contact."],
   ["Do you make custom pipe centralizers and slotted pipes?", "Yes. In our own workshop we make pipe centralizers in custom sizes, PVC chamfer strips, and perforation or slotting job work on pipes."],
   ["How do I get a price?", "Add items to your list below or write what you need, then press Send on WhatsApp. WhatsApp opens with your message ready for K. Surya."],
 ];
@@ -132,7 +132,7 @@ export default function HomePage() {
       <header className="top" data-webild-section="Header">
         <div className="in">
           <a href="#top" aria-label="Murthy Industries, home">
-            <img src="https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24062.jpg" alt="Man an electrical technician working in a switchboard with fuses" />
+            <img src="https://img.b2bpic.net/free-photo/carpenter-tools-edges-table_23-2148180546.jpg" alt="Carpenter tools at edges of table" />
           </a>
           <nav aria-label="Main">
             <a href="#products">Products</a>
@@ -181,11 +181,11 @@ export default function HomePage() {
               <b>Electrical</b>
             </a>
             <a className="k1" href="#products" onClick={() => { setCat(1); setQ(""); }}>
-              <img src="https://img.b2bpic.net/free-photo/metal-chimney-sky_1150-12608.jpg" alt="metal chimney and sky" />
+              <img src="https://img.b2bpic.net/free-photo/view-tank-container-water-storage_23-2151748340.jpg" alt="View of tank/container for water storage" />
               <b>Plumbing</b>
             </a>
             <a className="k2" href="#products" onClick={() => { setCat(2); setQ(""); }}>
-              <img src="https://img.b2bpic.net/free-photo/bathroom-with-two-bars-fine-soap-near-washbasin-hygiene-care_169016-15611.jpg" alt="Bathroom with two bars of fine soap near the washbasin. Hygiene and care" />
+              <img src="https://img.b2bpic.net/free-photo/small-bathroom-with-modern-design-style_23-2150700254.jpg" alt="Small bathroom with modern design style" />
               <b>Sanitary</b>
             </a>
           </div>
